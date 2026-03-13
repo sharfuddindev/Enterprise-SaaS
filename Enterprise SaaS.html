@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O365HQ - Enterprise Microsoft 365 Management</title>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== STYLE GUIDE ===== */
+        /* Colors */
+        :root {
+            --primary-blue: #0066B3;
+            --primary-dark: #004B8F;
+            --primary-light: #E6F0F9;
+            --gray-100: #F8F9FA;
+            --gray-200: #E9ECEF;
+            --gray-300: #DEE2E6;
+            --gray-400: #CED4DA;
+            --gray-500: #ADB5BD;
+            --gray-600: #6C757D;
+            --gray-700: #495057;
+            --gray-800: #343A40;
+            --gray-900: #212529;
+            --white: #FFFFFF;
+            --success: #28A745;
+            
+            /* Typography */
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            
+            /* Spacing (8px grid) */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-xxl: 64px;
+            --space-xxxl: 80px;
+            
+            /* Container */
+            --container-width: 1280px;
+            --container-padding: 24px;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--gray-800);
+            line-height: 1.5;
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--gray-900);
+        }
+
+        h1 {
+            font-size: 48px;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-md);
+        }
+
+        h2 {
+            font-size: 36px;
+            letter-spacing: -0.01em;
+            margin-bottom: var(--space-md);
+        }
+
+        h3 {
+            font-size: 24px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .subheadline {
+            font-size: 20px;
+            color: var(--gray-600);
+            margin-bottom: var(--space-lg);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            font-family: var(--font-primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 1.5px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 18px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: var(--space-sm) 0;
+            z-index: 100;
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-family: var(--font-primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            font-family: var(--font-primary);
+            font-size: 16px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: var(--space-lg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .icon-wrapper {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-sm);
+        }
+
+        .icon-wrapper svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary-blue);
+        }
+
+        /* Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+        }
+
+        /* Sections */
+        .section {
+            padding: var(--space-xxxl) 0;
+        }
+
+        .section-sm {
+            padding: var(--space-xl) 0;
+        }
+
+        .bg-light {
+            background-color: var(--gray-100);
+        }
+
+        .bg-primary-light {
+            background-color: var(--primary-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: var(--space-xxl) 0;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-visual {
+            background: var(--primary-light);
+            border-radius: 12px;
+            padding: var(--space-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            padding: var(--space-lg) 0;
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .trust-text {
+            color: var(--gray-600);
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+            font-family: var(--font-primary);
+        }
+
+        .logo-cloud {
+            display: flex;
+            gap: var(--space-xl);
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-placeholder {
+            color: var(--gray-500);
+            font-weight: 600;
+            font-size: 18px;
+            font-family: var(--font-primary);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--gray-900);
+            color: var(--gray-400);
+            padding: var(--space-xxl) 0 var(--space-xl);
+        }
+
+        .footer h4 {
+            color: var(--white);
+            margin-bottom: var(--space-md);
+            font-family: var(--font-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-xs);
+        }
+
+        .footer-links a {
+            color: var(--gray-400);
+            text-decoration: none;
+            font-family: var(--font-primary);
+            font-size: 15px;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            margin-top: var(--space-xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--gray-800);
+            text-align: center;
+            font-family: var(--font-primary);
+            font-size: 14px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 500;
+            color: var(--gray-700);
+            font-family: var(--font-primary);
+            font-size: 14px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            font-family: var(--font-primary);
+            font-size: 16px;
+            color: var(--gray-800);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0,102,179,0.1);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--gray-500);
+            font-family: var(--font-primary);
+        }
+
+        /* Process Steps */
+        .process-step {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+            font-family: var(--font-primary);
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--gray-200);
+            padding: var(--space-md) 0;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+            cursor: pointer;
+            font-family: var(--font-primary);
+            font-size: 18px;
+            color: var(--gray-800);
+        }
+
+        .faq-item p {
+            font-family: var(--font-primary);
+            font-size: 16px;
+            color: var(--gray-600);
+        }
+
+        /* Text elements */
+        p {
+            font-family: var(--font-primary);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--gray-600);
+        }
+
+        .card p {
+            font-size: 15px;
+        }
+
+        /* CTA Groups */
+        .cta-group {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+
+        /* Filter chips */
+        .filter-chip {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid var(--gray-300);
+            cursor: pointer;
+            font-family: var(--font-primary);
+            font-size: 14px;
+            color: var(--gray-700);
+            transition: all 0.2s ease;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            h2 {
+                font-size: 28px;
+            }
+            
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                display: none; /* Mobile menu would be handled by a hamburger in real implementation */
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+            
+            .section {
+                padding: var(--space-xl) 0;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER (Same for all pages) ===== -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">O365HQ</a>
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#resources" class="nav-link">Resources</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#consultation" class="btn btn-primary">Get a Free Consultation</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== PAGE 1: HOME ===== -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="grid-2">
+                <div class="hero-content">
+                    <h1>Microsoft 365 Management, Engineered for the Enterprise</h1>
+                    <p class="subheadline">Stop managing complexity. Start driving productivity. We provide 24/7 security, migration, and support so your IT team can focus on innovation.</p>
+                    <div class="cta-group">
+                        <a href="#contact" class="btn btn-primary btn-large">Talk to an Expert →</a>
+                        <a href="#services" class="btn btn-secondary btn-large">View Our Services</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <svg width="300" height="200" viewBox="0 0 300 200">
+                        <rect x="50" y="40" width="200" height="120" fill="white" stroke="#0066B3" stroke-width="2"/>
+                        <circle cx="100" cy="100" r="10" fill="#0066B3"/>
+                        <circle cx="150" cy="100" r="10" fill="#0066B3" opacity="0.7"/>
+                        <circle cx="200" cy="100" r="10" fill="#0066B3" opacity="0.4"/>
+                        <line x1="100" y1="60" x2="100" y2="80" stroke="#0066B3" stroke-width="2"/>
+                        <line x1="150" y1="60" x2="150" y2="80" stroke="#0066B3" stroke-width="2"/>
+                        <line x1="200" y1="60" x2="200" y2="80" stroke="#0066B3" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="container">
+            <div class="trust-text">Trusted by 500+ Enterprises</div>
+            <div class="logo-cloud">
+                <span class="logo-placeholder">Enterprise Co</span>
+                <span class="logo-placeholder">Global Corp</span>
+                <span class="logo-placeholder">Tech Industries</span>
+                <span class="logo-placeholder">Finance Inc</span>
+                <span class="logo-placeholder">Health Systems</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Overview -->
+    <section class="section">
+        <div class="container">
+            <h2 style="text-align: center;">Our Core Services</h2>
+            <p style="text-align: center; color: var(--gray-600); margin-bottom: var(--space-xl); font-size: 18px;">Comprehensive Microsoft 365 management for your enterprise</p>
+            
+            <div class="grid-4">
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                        </svg>
+                    </div>
+                    <h3>Enterprise Migration</h3>
+                    <p>Seamless move to Microsoft 365 with zero downtime.</p>
+                    <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 500; font-family: var(--font-primary);">Learn More →</a>
+                </div>
+                
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                        </svg>
+                    </div>
+                    <h3>24/7 Security</h3>
+                    <p>Proactive threat monitoring and compliance management.</p>
+                    <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 500; font-family: var(--font-primary);">Learn More →</a>
+                </div>
+                
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zM7 10h5v2H7v-2zm10 4h-5v2h5v-2z"/>
+                        </svg>
+                    </div>
+                    <h3>Advanced Support</h3>
+                    <p>Your dedicated Microsoft 365 helpdesk, 24/7.</p>
+                    <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 500; font-family: var(--font-primary);">Learn More →</a>
+                </div>
+                
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h10v2H7v-2zm0 4h6v2H7v-2z"/>
+                        </svg>
+                    </div>
+                    <h3>Automation</h3>
+                    <p>Simplify business processes with intelligent workflows.</p>
+                    <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 500; font-family: var(--font-primary);">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why O365HQ -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="grid-2">
+                <div>
+                    <h2>We don't just manage IT. We optimize your business.</h2>
+                    <p style="color: var(--gray-600); margin-bottom: var(--space-lg); font-size: 18px;">Our certified experts ensure your Microsoft 365 environment is secure, compliant, and running at peak performance.</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg);">
+                        <div>
+                            <div style="font-size: 32px; font-weight: 700; color: var(--primary-blue); font-family: var(--font-primary);">100+</div>
+                            <p style="color: var(--gray-600); margin: 0;">Microsoft Certified Experts</p>
+                        </div>
+                        <div>
+                            <div style="font-size: 32px; font-weight: 700; color: var(--primary-blue); font-family: var(--font-primary);">99.9%</div>
+                            <p style="color: var(--gray-600); margin: 0;">Uptime Guarantee</p>
+                        </div>
+                        <div>
+                            <div style="font-size: 32px; font-weight: 700; color: var(--primary-blue); font-family: var(--font-primary);">24/7</div>
+                            <p style="color: var(--gray-600); margin: 0;">Proactive Monitoring</p>
+                        </div>
+                        <div>
+                            <div style="font-size: 32px; font-weight: 700; color: var(--primary-blue); font-family: var(--font-primary);">500+</div>
+                            <p style="color: var(--gray-600); margin: 0;">Enterprise Clients</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" style="background: var(--primary-blue); color: white;">
+                    <h3 style="color: white; margin-bottom: var(--space-md);">Featured Case Study</h3>
+                    <p style="color: rgba(255,255,255,0.9); margin-bottom: var(--space-md); font-size: 18px;">"O365HQ transformed our compliance posture and reduced our security incidents by 95%. Their team is an extension of our own."</p>
+                    <p style="color: white; font-weight: 600;">- CISO, Global Financial Services</p>
+                    <a href="#" style="color: white; text-decoration: underline; margin-top: var(--space-sm); display: inline-block; font-family: var(--font-primary);">Read full case study →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section bg-primary-light">
+        <div class="container" style="text-align: center;">
+            <h2>Ready to master your Microsoft 365 environment?</h2>
+            <p style="font-size: 18px; margin-bottom: var(--space-lg); color: var(--gray-700);">Schedule a discovery call with our enterprise architects today.</p>
+            <a href="#contact" class="btn btn-primary btn-large">Schedule a Discovery Call</a>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 2: SERVICES ===== -->
+    <section id="services" class="section" style="padding-top: var(--space-xxl);">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto var(--space-xl);">
+                <h1>Our Microsoft 365 Services</h1>
+                <p class="subheadline">Comprehensive management and consulting for your entire Microsoft 365 ecosystem. From migration to advanced security, we handle it all.</p>
+            </div>
+            
+            <!-- Filter/I need section -->
+            <div style="background: var(--gray-100); padding: var(--space-lg); border-radius: 12px; margin-bottom: var(--space-xl);">
+                <h3 style="margin-bottom: var(--space-md);">I need help with...</h3>
+                <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                    <span class="filter-chip">Security & Compliance</span>
+                    <span class="filter-chip">Migration to Cloud</span>
+                    <span class="filter-chip">24/7 Support</span>
+                    <span class="filter-chip">Automation</span>
+                    <span class="filter-chip">Identity Management</span>
+                    <span class="filter-chip">Backup & Recovery</span>
+                </div>
+            </div>
+            
+            <!-- Full Services Grid -->
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                    </div>
+                    <h3>Enterprise Migration</h3>
+                    <p>Zero-downtime migration to Microsoft 365 with full data integrity.</p>
+                    <a href="#service-detail" style="color: var(--primary-blue); text-decoration: none; font-weight: 500; font-family: var(--font-primary);">Learn More →</a>
+                </div>
+                
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                    </div>
+                    <h3>Security & Compliance</h3>
+                    <p>24/7 threat monitoring, data loss prevention, and compliance management.</p>
+                    <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 500; font-family: var(--font-primary);">Learn More →</a>
+                </div>
+                
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zM7 10h5v2H7v-2zm10 4h-5v2h5v-2z"/></svg>
+                    </div>
+                    <h3>Advanced Support</h3>
+                    <p>Dedicated helpdesk with 15-minute response time SLA.</p>
+                    <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 500; font-family: var(--font-primary);">Learn More →</a>
+                </div>
+                
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h10v2H7v-2zm0 4h6v2H7v-2z"/></svg>
+                    </div>
+                    <h3>Automation & Workflows</h3>
+                    <p>Automate business processes with Power Automate and custom solutions.</p>
+                    <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 500; font-family: var(--font-primary);">Learn More →</a>
+                </div>
+                
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0 2c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm0-12C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                    </div>
+                    <h3>Identity Management</h3>
+                    <p>Azure AD management, SSO, and identity governance.</p>
+                    <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 500; font-family: var(--font-primary);">Learn More →</a>
+                </div>
+                
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                    </div>
+                    <h3>Backup & Recovery</h3>
+                    <p>Automated backups and point-in-time recovery for all workloads.</p>
+                    <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 500; font-family: var(--font-primary);">Learn More →</a>
+                </div>
+            </div>
+            
+            <!-- Bottom CTA -->
+            <div style="text-align: center; margin-top: var(--space-xl);">
+                <p style="font-size: 18px; margin-bottom: var(--space-md); color: var(--gray-700);">Not sure where to start?</p>
+                <a href="#contact" class="btn btn-primary btn-large">Get a Free 30-Minute Assessment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 3: SERVICE DETAIL (Migration) ===== -->
+    <section id="service-detail" class="section" style="padding-top: var(--space-xxl);">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div style="margin-bottom: var(--space-lg); color: var(--gray-600); font-family: var(--font-primary);">
+                <a href="#" style="color: var(--gray-600); text-decoration: none;">Home</a> / 
+                <a href="#services" style="color: var(--gray-600); text-decoration: none;">Services</a> / 
+                <span style="color: var(--primary-blue);">Enterprise Migration</span>
+            </div>
+            
+            <div class="grid-2">
+                <div>
+                    <h1>Enterprise Microsoft 365 Migration</h1>
+                    <p class="subheadline">Move to the cloud with zero disruption. Our proven, step-by-step process ensures a secure, fast, and worry-free migration for your entire organization.</p>
+                    <a href="#contact" class="btn btn-primary btn-large">Plan My Migration →</a>
+                </div>
+                <div class="hero-visual">
+                    <svg width="300" height="200" viewBox="0 0 300 200">
+                        <rect x="30" y="40" width="80" height="120" fill="#E6F0F9" stroke="#0066B3" stroke-width="2"/>
+                        <rect x="120" y="40" width="80" height="120" fill="#E6F0F9" stroke="#0066B3" stroke-width="2"/>
+                        <rect x="210" y="40" width="60" height="120" fill="#0066B3" opacity="0.3"/>
+                        <text x="240" y="100" fill="#0066B3" font-weight="bold" font-family="Inter">365</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Process Timeline -->
+            <div style="margin-top: var(--space-xxl);">
+                <h2 style="text-align: center;">Our Migration Process</h2>
+                <p style="text-align: center; color: var(--gray-600); margin-bottom: var(--space-xl); font-size: 18px;">A proven methodology refined over 500+ enterprise migrations</p>
+                
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h3>Discovery & Audit</h3>
+                            <p>We analyze your current environment, user count, data volume, and dependencies to create a comprehensive migration plan.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h3>Strategy & Pilot</h3>
+                            <p>We develop a detailed migration strategy and run a pilot with a small user group to validate the process.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h3>Migration Execution</h3>
+                            <p>Phased migration of mailboxes, files, and Teams with real-time monitoring and user communication.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h3>Validation & Optimization</h3>
+                            <p>We verify data integrity, test all services, and optimize configurations for performance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div>
+                            <h3>Hand-off & Support</h3>
+                            <p>We provide training, documentation, and transition to our 24/7 support team.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Features -->
+            <div style="margin-top: var(--space-xxl);">
+                <h2 style="text-align: center;">What's Included</h2>
+                <div class="grid-3" style="margin-top: var(--space-lg);">
+                    <div>
+                        <h3 style="font-size: 18px;">✓ Mailbox Migration</h3>
+                        <p>Exchange online with full folder structure and metadata</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 18px;">✓ OneDrive Sync</h3>
+                        <p>Personal file migration with sharing permissions preserved</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 18px;">✓ Teams & SharePoint</h3>
+                        <p>Complete team sites and channel migration</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 18px;">✓ Security Policies</h3>
+                        <p>Conditional access and MFA configuration</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 18px;">✓ User Training</h3>
+                        <p>Customized training materials and sessions</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 18px;">✓ 30-Day Support</h3>
+                        <p>Post-migration hyper-care support</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Case Study Highlight -->
+            <div class="card" style="background: var(--primary-blue); color: white; margin-top: var(--space-xxl); text-align: center; padding: var(--space-xl);">
+                <h3 style="color: white; font-size: 28px; margin-bottom: var(--space-md);">"Migrated 5,000 users in under 30 days with 0 support tickets"</h3>
+                <p style="color: rgba(255,255,255,0.9); margin: var(--space-md) 0; font-size: 18px;">- Global Manufacturing Enterprise</p>
+                <a href="#" style="color: white; text-decoration: underline; font-family: var(--font-primary);">Read Full Case Study →</a>
+            </div>
+            
+            <!-- FAQ -->
+            <div style="margin-top: var(--space-xxl);">
+                <h2 style="text-align: center;">Frequently Asked Questions</h2>
+                <div style="max-width: 800px; margin: var(--space-lg) auto;">
+                    <div class="faq-item">
+                        <div class="faq-question">How long does a migration take?</div>
+                        <p>Typical enterprise migrations of 500-1000 users take 4-6 weeks. Larger migrations are phased accordingly.</p>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">What about our custom domains?</div>
+                        <p>We handle all DNS configuration and domain verification to ensure email flows seamlessly during transition.</p>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Is there downtime during migration?</div>
+                        <p>No. Our process ensures zero downtime. Users continue working normally throughout the migration.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Final CTA -->
+            <div style="text-align: center; margin-top: var(--space-xxl); background: var(--primary-light); padding: var(--space-xl); border-radius: 12px;">
+                <h2>Ready to make the move?</h2>
+                <p style="font-size: 18px; margin-bottom: var(--space-lg); color: var(--gray-700);">Get your personalized migration plan today.</p>
+                <a href="#contact" class="btn btn-primary btn-large">Get Your Migration Plan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 4: CONTACT ===== -->
+    <section id="contact" class="section" style="padding-top: var(--space-xxl);">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto var(--space-xl);">
+                <h1>Get in Touch with Our Team</h1>
+                <p class="subheadline">Have a project in mind or a challenge to solve? Fill out the form below and a Microsoft 365 expert will get back to you within 24 hours.</p>
+            </div>
+            
+            <div class="grid-2">
+                <!-- Contact Form -->
+                <div class="card">
+                    <h3 style="margin-bottom: var(--space-lg);">Send us a message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" placeholder="John Smith">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Work Email *</label>
+                            <input type="email" class="form-input" placeholder="john@company.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Company Name *</label>
+                            <input type="text" class="form-input" placeholder="Your Company">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" placeholder="+1 (555) 000-0000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Company Size</label>
+                            <select class="form-select">
+                                <option>1-50 employees</option>
+                                <option>51-200 employees</option>
+                                <option>201-500 employees</option>
+                                <option>501-1000 employees</option>
+                                <option>1000+ employees</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">How can we help you? *</label>
+                            <textarea class="form-textarea" rows="4" placeholder="Tell us about your project or challenge..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div>
+                    <div class="card" style="margin-bottom: var(--space-lg);">
+                        <h3 style="margin-bottom: var(--space-md);">Contact Information</h3>
+                        
+                        <div style="margin-bottom: var(--space-md);">
+                            <div style="font-weight: 600; color: var(--gray-700); font-family: var(--font-primary);">Email</div>
+                            <div style="font-size: 18px; color: var(--primary-blue); font-family: var(--font-primary);">enterprise@o365hq.com</div>
+                        </div>
+                        
+                        <div style="margin-bottom: var(--space-md);">
+                            <div style="font-weight: 600; color: var(--gray-700); font-family: var(--font-primary);">Phone</div>
+                            <div style="font-size: 18px; font-family: var(--font-primary);">+1 (555) 987-6543</div>
+                        </div>
+                        
+                        <div style="margin-bottom: var(--space-md);">
+                            <div style="font-weight: 600; color: var(--gray-700); font-family: var(--font-primary);">Office Address</div>
+                            <div style="font-family: var(--font-primary);">123 Enterprise Ave, Suite 400<br>San Francisco, CA 94105</div>
+                        </div>
+                        
+                        <div>
+                            <div style="font-weight: 600; color: var(--gray-700); font-family: var(--font-primary);">Support Hours</div>
+                            <div style="font-family: var(--font-primary);">24/7 Support for Enterprise Clients</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card bg-primary-light">
+                        <h3 style="margin-bottom: var(--space-sm);">Prefer to schedule a call?</h3>
+                        <p style="margin-bottom: var(--space-md);">Book a 15-minute discovery call with our solutions architect.</p>
+                        <a href="#" class="btn btn-secondary">Schedule a Quick Chat</a>
+                    </div>
+                    
+                    <!-- Map Placeholder -->
+                    <div style="margin-top: var(--space-lg); background: var(--gray-200); height: 200px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--gray-600); font-family: var(--font-primary);">
+                        Office Location Map
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER (Same for all pages) ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid-4">
+                <div>
+                    <h4>O365HQ</h4>
+                    <p style="color: var(--gray-400); margin-bottom: var(--space-md);">Enterprise Microsoft 365 management and consulting.</p>
+                    <div style="display: flex; gap: var(--space-sm);">
+                        <!-- Social icons would go here -->
+                        <span style="color: var(--gray-400); font-family: var(--font-primary);">LinkedIn</span>
+                        <span style="color: var(--gray-400); font-family: var(--font-primary);">Twitter</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Enterprise Migration</a></li>
+                        <li><a href="#">Security & Compliance</a></li>
+                        <li><a href="#">Advanced Support</a></li>
+                        <li><a href="#">Automation</a></li>
+                        <li><a href="#">Identity Management</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>enterprise@o365hq.com</li>
+                        <li>+1 (555) 123-4567</li>
+                        <li>24/7 Enterprise Support</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 O365HQ. All rights reserved. Enterprise Microsoft 365 Solutions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation Note (for submission) -->
+    <!-- Note: Mobile versions would be separate artboards in Figma with stacked layouts -->
+</body>
+</html>
